@@ -16,7 +16,7 @@ const (
 )
 
 // appVersion steht nur hier. packen.sh liest sie für den Installer aus.
-const appVersion = "5.3.1"
+const appVersion = "5.4.0"
 
 // eigeneApp ist die Client-ID der eigenen Microsoft-App. packen.sh setzt sie beim Bauen, sobald es sie gibt.
 var eigeneApp = ""
@@ -70,6 +70,7 @@ type Einstellungen struct {
 	Umhang    string `json:"umhang"`
 	Klick     bool   `json:"klick"` // im Minecraft Launcher von selbst auf Spielen drücken
 	Lebendig  bool   `json:"lebendig"`
+	Start     string `json:"start"` // "prism" direkt über Prism Launcher, "mc" über den Minecraft Launcher, leer: noch nicht gefragt
 }
 
 func (p Pfade) laden() Einstellungen {

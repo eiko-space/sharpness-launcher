@@ -10,14 +10,22 @@ export function einrichten() {
     n.optionen && haken('Einstellungen und Tasten', 'Sensi, FOV, Tastenbelegung', true, x => u.optionen = x), n.server && haken('Serverliste', 'Alle gespeicherten Server', true, x => u.server = x), n.packs && haken('Texture Packs', 'Alle ZIP-Packs, kann kurz dauern', false, x => u.packs = x),
     el('div.reihe', { style: 'margin-top:20px' }, knopf('Einrichten', async () => { d.close(); if (Object.values(u).some(Boolean) && !await mach('uebernehmen', { was: u })) return; await mach('einrichten', { liste: z.empfohlen.map(m => m.slug).filter(s => da.has(s)) }); }, 'voll'), knopf('Abbrechen', () => d.close()))].filter(Boolean)); d.showModal();
 }
-const spielen = (server) => G.z.einstellungen.fertig ? mach('spielen', server ? { text: server } : {}) : einrichten();
+const spielen = (server) => !G.z.einstellungen.fertig ? einrichten() : !G.z.einstellungen.start && !G.z.konto?.direkt ? startwahl(server) : mach('spielen', server ? { text: server } : {});
+// Einmal gefragt: direkt ins Spiel über Prism Launcher oder wie bisher über den Minecraft Launcher
+function startwahl(server) {
+  const d = $('#dialog'), nimm = async art => { d.close(); if (await mach('java', { art })) { G.z.einstellungen.start = art; spielen(server); } };
+  d.replaceChildren(el('h2', {}, 'Direkt ins Spiel?'), el('p', {}, 'Mit Prism Launcher startet Minecraft sofort, ohne den Minecraft Launcher. Prism ist kostenlos, offen und getrennt von Sharpness.'),
+    el('ol.schritte', { style: 'margin:14px 0' }, ['Sharpness lädt Prism einmal herunter, 42 MB.', 'Du meldest dich im Prism-Fenster einmal mit Microsoft an. Dein Passwort sieht nur Microsoft.', 'Ab dann reicht ein Klick auf Spielen.'].map(x => el('li', {}, x))),
+    el('p.leise', {}, 'Du brauchst ein gekauftes Minecraft. Deine Welten, Mods und Packs bleiben gleich.'),
+    el('div.reihe', { style: 'margin-top:20px' }, knopf('Direkt starten', () => nimm('prism'), 'voll'), knopf('Lieber Minecraft Launcher', () => nimm('mc')))); d.showModal();
+}
 const zeigSpruch = t => { spruch = t; const s = $('.spruch'); if (s) { s.textContent = t; s.style.setProperty('--lang', t.length); } }; // lange Sprüche werden kleiner
 const logo = () => el('div.titel', {}, el('img', { src: textur('gui/title/minecraft'), alt: 'Sharpness' }), el('button.spruch', { type: 'button', 'aria-label': 'Neuer Spruch', style: `--lang:${spruch.length}`, onclick: () => zeigSpruch(zufall(sprueche.length ? sprueche : SPRUECHE)) }, spruch));
 function tor() {
   const z = G.z, direkt = z.einstellungen.appId, warte = async () => { for (let i = 0; i < 150 && !G.z.konto; i++) { await new Promise(r => setTimeout(r, 2000)); try { G.z = await ruf('zustand'); } catch { return; } } if (G.z.konto) { melde('Hi ' + G.z.konto.name + '!'); zeig(); } };
   const fehlt = !z.launcher && !direkt, satz = fehlt ? 'Dir fehlt noch der offizielle Minecraft Launcher. Installier ihn, dann geht es hier weiter.' : direkt ? 'Dein Browser geht auf und du meldest dich bei Microsoft an. Dein Passwort sieht nur Microsoft.' : 'Der Minecraft Launcher geht auf. Meld dich dort mit deinem Microsoft-Konto an, danach erkennt dich der Sharpness Launcher von selbst.';
   const k = el('button.gross-knopf', { type: 'button', disabled: G.arbeit.laeuft, onclick: async () => { if (fehlt) return oeffne('minecraft'); if (await mach('anmelden', {}) && !direkt) { k.disabled = true; k.lastChild.textContent = 'Warte auf dich'; warte(); } } }, !fehlt && el('span.ms', {}, el('i'), el('i'), el('i'), el('i')), el('span', {}, fehlt ? 'Minecraft holen' : 'Anmelden'));
-  return el('div.tor', {}, el('div', {}, logo(), k, el('p', {}, satz), knopf('Nochmal prüfen', neu, 'klein')));
+  return el('div.tor', {}, el('div', {}, logo(), k, el('p', {}, satz), el('div.reihe', { style: 'justify-content:center' }, !direkt && knopf('Ohne Minecraft Launcher spielen', async () => { if (await mach('java', { art: 'prism' })) neu(); }, 'klein'), knopf('Nochmal prüfen', neu, 'klein'))));
 }
 // Zusammen spielen: Essential macht die Verbindung, Sharpness zeigt sich gegenseitig Flügel und Cape.
 function mitFreunden() {
@@ -32,7 +40,7 @@ function mitFreunden() {
 const karte = (k, was, name, b) => el('button', { type: 'button', 'aria-label': `${was}: ${name}`, onclick: () => geh(k) }, el('span.bild', {}, b), el('small', {}, was), el('b', {}, name));
 function start() {
   const z = G.z, e = z.einstellungen, s = saison(), st = themaVon(s), laeuft = z.laeuft;
-  const server = z.server.slice(0, 3).map(v => { const x = staende[v.adresse], p = el('i.punkt' + (x ? x.da ? '.da' : '.weg' : '')), t = el('small', {}, x ? x.text : 'Wird geprüft'), b = el('button', { type: 'button', 'aria-label': v.name, title: z.konto.direkt ? 'Direkt auf den Server' : 'Spiel starten', onclick: () => spielen(v.adresse) }, p, el('span', {}, el('b', {}, v.name), t));
+  const server = z.server.slice(0, 3).map(v => { const x = staende[v.adresse], p = el('i.punkt' + (x ? x.da ? '.da' : '.weg' : '')), t = el('small', {}, x ? x.text : 'Wird geprüft'), b = el('button', { type: 'button', 'aria-label': v.name, title: z.konto.direkt || e.start === 'prism' ? 'Direkt auf den Server' : 'Spiel starten', onclick: () => spielen(v.adresse) }, p, el('span', {}, el('b', {}, v.name), t));
     if (!x || Date.now() - x.zeit > 6e4) ruf('server-stand', { text: v.adresse }).then(r => ({ da: r.an, text: r.an ? `${r.spieler.toLocaleString('de')} online` : 'Nicht erreichbar' })).catch(() => ({ da: false, text: 'Nicht erreichbar' })).then(r => { staende[v.adresse] = { ...r, zeit: Date.now() }; p.className = 'punkt ' + (r.da ? 'da' : 'weg'); t.textContent = r.text; }); return b; });
   return el('div.start', {}, el('div.links', {}, logo(), el('button.gross-knopf.spielen', { type: 'button', disabled: G.arbeit.laeuft || laeuft, onclick: () => spielen() }, el('img', { src: textur('item/netherite_sword'), alt: '' }), laeuft ? 'Läuft' : e.fertig ? 'Spielen' : 'Einrichten'),
     e.fertig && el('div.look', {}, karte('packs', 'Thema', themaVon(e.thema).name, el('img.voll', { src: `/themen/${themaVon(e.thema).id}/bild.png`, alt: '' })), karte('set', 'Flügel', formVon(z.set.fluegelform)[1], el('img', { src: `/fluegel/${formVon(z.set.fluegelform)[0]}/vorschau.webp`, alt: '' })), karte('skin', 'Skin', (e.skin || 'Sharpness').replace(/^Mein |_Skin|( \(schmal\)|_breit|_schmal)?\.png$|_breit|_schmal/g, ''), skinKopf()), karte('mods', 'Mods', z.mods.filter(m => m.an).length + ' an', symbol('mods'))),

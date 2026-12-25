@@ -353,6 +353,9 @@ func (a *App) konto() *KontoInfo {
 	if s := a.p.spielerErkennen(); s != nil {
 		return &KontoInfo{s.Name, s.UUID, false}
 	}
+	if a.p.laden().Start == "prism" { // angemeldet wird in Prism, den Namen kennt Sharpness dann nicht
+		return &KontoInfo{"Spieler", "", false}
+	}
 	return nil
 }
 
@@ -407,6 +410,9 @@ func (a *App) tu(r *http.Request, was string, q Anfrage) (any, error) {
 				return nil, errors.New("Minecraft läuft schon.")
 			}
 			return nil, a.starteMit("spielen", 3*time.Hour, true, func(c context.Context) error { return a.direkt(c, Schnellstart{Server: q.Text}) })
+		}
+		if p.laden().Start == "prism" {
+			return nil, a.starteMit("spielen", 15*time.Minute, false, func(c context.Context) error { return a.ueberPrism(c, q.Text) })
 		}
 		return nil, a.starteMit("spielen", 4*time.Minute, false, a.spielen)
 	case "abbrechen":
@@ -618,6 +624,9 @@ func (a *App) tu(r *http.Request, was string, q Anfrage) (any, error) {
 		}
 		if q.Klick != nil {
 			e.Klick = *q.Klick
+		}
+		if slices.Contains([]string{"prism", "mc"}, q.Art) {
+			e.Start = q.Art
 		}
 		if q.Breite != nil && q.Hoehe != nil {
 			e.Breite, e.Hoehe = max(0, min(*q.Breite, 7680)), max(0, min(*q.Hoehe, 4320))

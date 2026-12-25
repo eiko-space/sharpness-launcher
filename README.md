@@ -10,7 +10,9 @@ Ein Launcher für Minecraft Java 26.4.1 im Sharpness-Look: Texture Packs, Flüge
 2. Windows kann warnen, weil die Datei nicht signiert ist.
 3. Launcher starten, anmelden, einrichten, spielen.
 
-Neue Versionen holt sich der Launcher selbst. Du brauchst ein gekauftes Minecraft und den offiziellen Minecraft Launcher.
+Neue Versionen holt sich der Launcher selbst. Du brauchst ein gekauftes Minecraft.
+
+„Spielen“ startet Minecraft auf Wunsch direkt über [Prism Launcher](https://prismlauncher.org) (GPL-3.0). Den lädt Sharpness unverändert von dessen offizieller Seite, angemeldet wird im Fenster von Prism. Prism gehört nicht zu Sharpness. Alternativ geht der offizielle Minecraft Launcher.
 
 ## Selber bauen
 

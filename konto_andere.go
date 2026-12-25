@@ -4,6 +4,7 @@ package main
 
 import (
 	"errors"
+	"os"
 	"os/exec"
 	"syscall"
 )
@@ -15,3 +16,5 @@ func entschluesseln(b []byte) ([]byte, error) { return b, nil }
 func losgeloest(c *exec.Cmd) { c.SysProcAttr = &syscall.SysProcAttr{Setsid: true} }
 
 func platteVoll(err error) bool { return errors.Is(err, syscall.ENOSPC) }
+
+func verweis(von, nach string) error { return os.Symlink(nach, von) }
