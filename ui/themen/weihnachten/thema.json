@@ -1,0 +1,15 @@
+{
+ "id": "weihnachten",
+ "name": "Weihnachten",
+ "satz": "Zuckerstangen, Geschenk-TNT und Schnee unterm Polarlicht.",
+ "farben": {
+  "tief": "#140a26",
+  "flaeche": "#3a0f2a",
+  "hell": "#8c1730",
+  "akzent": "#ff2f4f",
+  "akzent2": "#ffcf4a",
+  "spitze": "#ffffff"
+ },
+ "partikel": "schnee",
+ "set": "eis"
+}

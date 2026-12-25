@@ -1,0 +1,8 @@
+*.exe
+*.msi
+*.syso
+*.log
+shots/
+launcher
+*schluessel*.txt
+update.json*

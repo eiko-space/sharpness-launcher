@@ -1,0 +1,15 @@
+{
+ "id": "silvester",
+ "name": "Silvester",
+ "satz": "Goldene Raketen und Feuerwerk über der dunklen Stadt.",
+ "farben": {
+  "tief": "#090b1c",
+  "flaeche": "#1a1c3a",
+  "hell": "#3b3a78",
+  "akzent": "#ffcf4a",
+  "akzent2": "#ff5fb4",
+  "spitze": "#fff5cf"
+ },
+ "partikel": "sterne",
+ "set": "gold"
+}

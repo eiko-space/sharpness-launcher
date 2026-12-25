@@ -1,0 +1,15 @@
+{
+ "id": "halloween",
+ "name": "Halloween",
+ "satz": "Kürbisse, Fledermäuse und Geister in der Vollmondnacht.",
+ "farben": {
+  "tief": "#0e0716",
+  "flaeche": "#26112f",
+  "hell": "#6b2f10",
+  "akzent": "#ff8a1f",
+  "akzent2": "#8dff3a",
+  "spitze": "#ffe2a8"
+ },
+ "partikel": "fledermaus",
+ "set": "kuerbis"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "sharpness",
+ "name": "Sharpness",
+ "satz": "Das Original: Kristallschwerter in Lila und Rosa.",
+ "farben": {
+  "tief": "#12071f",
+  "flaeche": "#24103f",
+  "hell": "#4a2183",
+  "akzent": "#a45cff",
+  "akzent2": "#ff6bd6",
+  "spitze": "#f1dcff"
+ },
+ "partikel": "funken",
+ "set": "violett"
+}

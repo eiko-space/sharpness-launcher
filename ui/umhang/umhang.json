@@ -1,0 +1,62 @@
+[
+ {
+  "id": "kristall",
+  "name": "Sharpness",
+  "faerbt": true
+ },
+ {
+  "id": "schneeflocke",
+  "name": "Frostschwert",
+  "faerbt": false
+ },
+ {
+  "id": "blutdrache",
+  "name": "Blutkrallen",
+  "faerbt": false
+ },
+ {
+  "id": "giftklinge",
+  "name": "Giftdolch",
+  "faerbt": false
+ },
+ {
+  "id": "sonnenklinge",
+  "name": "Sonnenklinge",
+  "faerbt": false
+ },
+ {
+  "id": "rosenherz",
+  "name": "Kristallherz",
+  "faerbt": false
+ },
+ {
+  "id": "klinge",
+  "name": "Chrom",
+  "faerbt": false
+ },
+ {
+  "id": "kuerbis",
+  "name": "Kürbiskopf",
+  "faerbt": false
+ },
+ {
+  "id": "schwert",
+  "name": "Kreuzklingen",
+  "faerbt": true
+ },
+ {
+  "id": "drache",
+  "name": "Drachenauge",
+  "faerbt": true
+ },
+ {
+  "id": "dornenherz",
+  "name": "Blitzklinge",
+  "faerbt": true
+ },
+ {
+  "id": "mond",
+  "name": "Mondsichel",
+  "faerbt": true
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "id": "frost",
+ "name": "Frost",
+ "satz": "Klares Eis, Reif und ein stiller Nordhimmel.",
+ "farben": {
+  "tief": "#06142a",
+  "flaeche": "#0e2c50",
+  "hell": "#1d5688",
+  "akzent": "#5fd0ff",
+  "akzent2": "#b48cff",
+  "spitze": "#eefaff"
+ },
+ "partikel": "schnee",
+ "set": "eis"
+}

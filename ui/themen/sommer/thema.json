@@ -1,0 +1,15 @@
+{
+ "id": "sommer",
+ "name": "Sommer",
+ "satz": "Palmen, Muscheln und Meer im letzten Abendlicht.",
+ "farben": {
+  "tief": "#07182c",
+  "flaeche": "#0d3a55",
+  "hell": "#0f6a78",
+  "akzent": "#ff9a3d",
+  "akzent2": "#2fe0d0",
+  "spitze": "#fff3d0"
+ },
+ "partikel": "blasen",
+ "set": "gold"
+}

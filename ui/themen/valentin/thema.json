@@ -1,0 +1,15 @@
+{
+ "id": "valentin",
+ "name": "Valentin",
+ "satz": "Rosen, Herzen und Pralinen mit scharfer Klinge.",
+ "farben": {
+  "tief": "#22061a",
+  "flaeche": "#4c0f36",
+  "hell": "#9a1f5a",
+  "akzent": "#ff4f8f",
+  "akzent2": "#ffb3cf",
+  "spitze": "#fff0f5"
+ },
+ "partikel": "herz",
+ "set": "rosa"
+}

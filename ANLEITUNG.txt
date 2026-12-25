@@ -1,0 +1,44 @@
+SHARPNESS LAUNCHER 5 (Windows 10/11, Minecraft 26.4.1)
+
+1. Alten Sharpness Launcher und Minecraft zumachen.
+2. Sharpness-Setup.msi doppelklicken. Es braucht keine Admin-Rechte.
+   Windows kann warnen, weil die Datei noch nicht signiert ist:
+   "Weitere Informationen" -> "Trotzdem ausfuehren".
+3. "Sharpness Launcher" auf dem Desktop starten.
+   Die alte Sharpness-Launcher.exe brauchst du nicht mehr.
+4. "Anmelden" druecken und im Minecraft Launcher mit deinem
+   Microsoft-Konto anmelden. Das ist nur einmal noetig.
+5. "Einrichten" druecken, Mods aussuchen, warten.
+6. "Spielen" druecken. Der Minecraft Launcher geht kurz auf und
+   der Sharpness Launcher drueckt dort fuer dich auf Spielen.
+   Beim ersten Mal fragt der Minecraft Launcher wegen der Mods
+   nach. Das bestaetigst du einmal selbst.
+   Klappt der automatische Klick nicht, drueck dort auf Spielen.
+   Aus und an: Optionen -> Konto und Start.
+
+Tasten im Launcher: 1 bis 6 wechseln die Seite.
+Haupt- und Esc-Menue im Spiel sind jetzt auch im Sharpness-Look.
+Ausschalten: Fluegel -> An und aus -> Eigenes Menue.
+Neu: Mit Freunden spielen. Startseite -> Mit Freunden spielen ->
+     Essential einbauen. Im Spiel: Freunde, dann in der Welt
+     Esc -> Freunde einladen. Ab 13 mit Erlaubnis der Eltern.
+     Hat dein Freund auch Sharpness, seht ihr eure Fluegel.
+Neu: Jedes Pack hat sein eigenes Bild im Hauptmenue.
+Neu: Vorrat, Effekte, Combo und Uhr als Anzeige im Spiel.
+Neu: Taste C halten = Zoom, mit dem Mausrad noch naeher.
+Dazu FPS, CPS, Tasten, Ruestung, Ping und Position.
+An, aus und verschieben: J -> HUD. Mausrad macht sie groesser.
+Die Capes leuchten im Spiel und gluehen beim Schlagen auf.
+Im Spiel: J = Fluegel, Cape, Totem und Schild. Dort suchst du
+auch das Fluegel-Design aus, live beim Spielen.
+Capes: Skin -> Capes. Jedes Fluegel-Design bringt sein Cape mit,
+und du kannst jederzeit ein anderes nehmen.
+
+Von Version 1 bis 4 bleibt alles da: Mods, Packs, Welten.
+Die alten Sharpness-Einzelpacks gehen aus, liegen aber noch
+unter Packs -> Meine Packs.
+
+Alles liegt in %APPDATA%\SharpnessLauncher. Dein normales Minecraft
+bleibt gleich, es kommt nur das Profil "Sharpness" und Fabric dazu.
+Mods kommen direkt von Modrinth, Fabric von fabricmc.net.
+Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft.

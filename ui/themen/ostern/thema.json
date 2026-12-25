@@ -1,0 +1,15 @@
+{
+ "id": "ostern",
+ "name": "Ostern",
+ "satz": "Bunte Eier, Hasen und Blüten auf der Frühlingswiese.",
+ "farben": {
+  "tief": "#1c1236",
+  "flaeche": "#3a2463",
+  "hell": "#3f6b35",
+  "akzent": "#ffd84f",
+  "akzent2": "#ff9ed2",
+  "spitze": "#fffbe6"
+ },
+ "partikel": "bluete",
+ "set": "rosa"
+}

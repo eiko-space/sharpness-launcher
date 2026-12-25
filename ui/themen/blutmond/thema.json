@@ -1,0 +1,15 @@
+{
+ "id": "blutmond",
+ "name": "Blutmond",
+ "satz": "Roter Mond, schwarze Dornen und glühende Klingen.",
+ "farben": {
+  "tief": "#120306",
+  "flaeche": "#300810",
+  "hell": "#6e0f1c",
+  "akzent": "#ff2a3c",
+  "akzent2": "#ff8a5c",
+  "spitze": "#ffd9cf"
+ },
+ "partikel": "glut",
+ "set": "blut"
+}

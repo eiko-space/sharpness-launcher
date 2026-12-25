@@ -1,0 +1,602 @@
+{
+ "gruppen": [
+  {
+   "id": "gesicht",
+   "name": "Gesicht",
+   "farbbar": false,
+   "pflicht": true,
+   "teile": [
+    {
+     "id": "porzellan",
+     "name": "Porzellan",
+     "schmal": true
+    },
+    {
+     "id": "hell",
+     "name": "Hell, Lächeln",
+     "schmal": true
+    },
+    {
+     "id": "warm",
+     "name": "Warm, ernst",
+     "schmal": true
+    },
+    {
+     "id": "gebraeunt",
+     "name": "Gebräunt, Grinsen",
+     "schmal": true
+    },
+    {
+     "id": "dunkel",
+     "name": "Dunkel, Lächeln",
+     "schmal": true
+    },
+    {
+     "id": "nacht",
+     "name": "Nachtblass, Eckzähne",
+     "schmal": true
+    }
+   ]
+  },
+  {
+   "id": "augen",
+   "name": "Augen",
+   "farbbar": true,
+   "pflicht": true,
+   "teile": [
+    {
+     "id": "klar",
+     "name": "Klar",
+     "schmal": false
+    },
+    {
+     "id": "wach",
+     "name": "Wach",
+     "schmal": false
+    },
+    {
+     "id": "gross",
+     "name": "Groß",
+     "schmal": false
+    },
+    {
+     "id": "fokus",
+     "name": "Fokus",
+     "schmal": false
+    },
+    {
+     "id": "leuchten",
+     "name": "Leuchten",
+     "schmal": false
+    },
+    {
+     "id": "katze",
+     "name": "Kristallauge",
+     "schmal": false
+    },
+    {
+     "id": "mued",
+     "name": "Entspannt",
+     "schmal": false
+    },
+    {
+     "id": "zu",
+     "name": "Lächelnd",
+     "schmal": false
+    },
+    {
+     "id": "zwinkern",
+     "name": "Zwinkern",
+     "schmal": false
+    },
+    {
+     "id": "zwei",
+     "name": "Zweifarbig",
+     "schmal": false
+    }
+   ]
+  },
+  {
+   "id": "outfit",
+   "name": "Oberteil",
+   "farbbar": true,
+   "pflicht": true,
+   "teile": [
+    {
+     "id": "klingenanzug",
+     "name": "Klingenanzug",
+     "schmal": true
+    },
+    {
+     "id": "hoodie",
+     "name": "Großer Hoodie",
+     "schmal": true
+    },
+    {
+     "id": "techwear",
+     "name": "Techwear",
+     "schmal": true
+    },
+    {
+     "id": "ruestung",
+     "name": "Kristallrüstung",
+     "schmal": true
+    },
+    {
+     "id": "college",
+     "name": "Collegejacke",
+     "schmal": true
+    },
+    {
+     "id": "haori",
+     "name": "Klingenmantel",
+     "schmal": true
+    },
+    {
+     "id": "streamer",
+     "name": "Streamer",
+     "schmal": true
+    },
+    {
+     "id": "dornen",
+     "name": "Dornenmantel",
+     "schmal": true
+    },
+    {
+     "id": "weste",
+     "name": "Steppweste",
+     "schmal": true
+    },
+    {
+     "id": "pulli",
+     "name": "Winterpulli",
+     "schmal": true
+    },
+    {
+     "id": "hemd",
+     "name": "Sommerhemd",
+     "schmal": true
+    },
+    {
+     "id": "gala",
+     "name": "Festanzug",
+     "schmal": true
+    },
+    {
+     "id": "knochen",
+     "name": "Knochenhoodie",
+     "schmal": true
+    }
+   ]
+  },
+  {
+   "id": "hose_schuhe",
+   "name": "Hose und Schuhe",
+   "farbbar": true,
+   "pflicht": true,
+   "teile": [
+    {
+     "id": "anzughose",
+     "name": "Anzughose",
+     "schmal": false
+    },
+    {
+     "id": "cargo",
+     "name": "Cargohose, schwere Stiefel",
+     "schmal": false
+    },
+    {
+     "id": "jogger",
+     "name": "Jogginghose, Sneaker",
+     "schmal": false
+    },
+    {
+     "id": "jeans",
+     "name": "Jeans, weiße Sneaker",
+     "schmal": false
+    },
+    {
+     "id": "kristall",
+     "name": "Kristallstiefel",
+     "schmal": false
+    },
+    {
+     "id": "stiefel",
+     "name": "Hohe Schnürstiefel",
+     "schmal": false
+    },
+    {
+     "id": "shorts",
+     "name": "Shorts, Sneaker",
+     "schmal": false
+    },
+    {
+     "id": "winter",
+     "name": "Winterstiefel",
+     "schmal": false
+    }
+   ]
+  },
+  {
+   "id": "haare",
+   "name": "Haare",
+   "farbbar": true,
+   "pflicht": true,
+   "teile": [
+    {
+     "id": "klinge",
+     "name": "Kristallspitzen",
+     "schmal": false
+    },
+    {
+     "id": "mittelscheitel",
+     "name": "Mittelscheitel",
+     "schmal": false
+    },
+    {
+     "id": "vorhang",
+     "name": "Vorhangpony",
+     "schmal": false
+    },
+    {
+     "id": "strubbel",
+     "name": "Strubbelig",
+     "schmal": false
+    },
+    {
+     "id": "stufen",
+     "name": "Stufenschnitt",
+     "schmal": false
+    },
+    {
+     "id": "lang",
+     "name": "Lang",
+     "schmal": false
+    },
+    {
+     "id": "pagen",
+     "name": "Glatter Bob",
+     "schmal": false
+    },
+    {
+     "id": "fade",
+     "name": "Kurz mit Übergang",
+     "schmal": false
+    },
+    {
+     "id": "zweifarbig",
+     "name": "Zweifarbig",
+     "schmal": false
+    },
+    {
+     "id": "zopf",
+     "name": "Zopf",
+     "schmal": false
+    }
+   ]
+  },
+  {
+   "id": "extras",
+   "name": "Extras",
+   "farbbar": true,
+   "pflicht": false,
+   "teile": [
+    {
+     "id": "keine",
+     "name": "Keine",
+     "schmal": false
+    },
+    {
+     "id": "kopfhoerer",
+     "name": "Kopfhörer",
+     "schmal": false
+    },
+    {
+     "id": "krone",
+     "name": "Krone",
+     "schmal": false
+    },
+    {
+     "id": "kranz",
+     "name": "Dornenkranz",
+     "schmal": false
+    },
+    {
+     "id": "maske",
+     "name": "Maske",
+     "schmal": false
+    },
+    {
+     "id": "brille",
+     "name": "Brille",
+     "schmal": false
+    },
+    {
+     "id": "schal",
+     "name": "Schal",
+     "schmal": false
+    },
+    {
+     "id": "kette",
+     "name": "Kette",
+     "schmal": false
+    },
+    {
+     "id": "kapuze",
+     "name": "Kapuze",
+     "schmal": false
+    },
+    {
+     "id": "stirnband",
+     "name": "Stirnband",
+     "schmal": false
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "name": "Saison",
+   "farbbar": false,
+   "pflicht": false,
+   "teile": [
+    {
+     "id": "keine",
+     "name": "Keine",
+     "schmal": false
+    },
+    {
+     "id": "santa",
+     "name": "Weihnachtsmütze",
+     "schmal": false
+    },
+    {
+     "id": "kuerbis",
+     "name": "Kürbiskapuze",
+     "schmal": false
+    },
+    {
+     "id": "fledermaus",
+     "name": "Fledermauskapuze",
+     "schmal": false
+    },
+    {
+     "id": "hoerner",
+     "name": "Hörner",
+     "schmal": false
+    },
+    {
+     "id": "zylinder",
+     "name": "Silvesterzylinder",
+     "schmal": false
+    },
+    {
+     "id": "party",
+     "name": "Partyhut",
+     "schmal": false
+    },
+    {
+     "id": "hase",
+     "name": "Hasenohren",
+     "schmal": false
+    },
+    {
+     "id": "blumen",
+     "name": "Blumenkranz",
+     "schmal": false
+    },
+    {
+     "id": "stroh",
+     "name": "Strohhut",
+     "schmal": false
+    },
+    {
+     "id": "sonne",
+     "name": "Sonnenbrille",
+     "schmal": false
+    }
+   ]
+  }
+ ],
+ "vorlagen": [
+  {
+   "name": "Kristallklinge",
+   "wahl": {
+    "gesicht": "porzellan",
+    "augen": "klar",
+    "outfit": "klingenanzug",
+    "hose_schuhe": "anzughose",
+    "haare": "klinge",
+    "extras": "keine",
+    "special": "keine"
+   },
+   "farben": {}
+  },
+  {
+   "name": "Kürbisnacht",
+   "wahl": {
+    "gesicht": "nacht",
+    "augen": "leuchten",
+    "outfit": "knochen",
+    "hose_schuhe": "cargo",
+    "haare": "strubbel",
+    "extras": "keine",
+    "special": "kuerbis"
+   },
+   "farben": {
+    "augen": "#ff8a1e",
+    "outfit": "#e8721c",
+    "hose_schuhe": "#e8721c",
+    "haare": "#26262a"
+   }
+  },
+  {
+   "name": "Frostfest",
+   "wahl": {
+    "gesicht": "hell",
+    "augen": "wach",
+    "outfit": "pulli",
+    "hose_schuhe": "winter",
+    "haare": "vorhang",
+    "extras": "schal",
+    "special": "santa"
+   },
+   "farben": {
+    "augen": "#3f8fd6",
+    "outfit": "#c22a38",
+    "hose_schuhe": "#c22a38",
+    "haare": "#8a5a3a",
+    "extras": "#2a6448"
+   }
+  },
+  {
+   "name": "Mitternacht",
+   "wahl": {
+    "gesicht": "porzellan",
+    "augen": "katze",
+    "outfit": "gala",
+    "hose_schuhe": "anzughose",
+    "haare": "mittelscheitel",
+    "extras": "keine",
+    "special": "zylinder"
+   },
+   "farben": {
+    "augen": "#e0a930",
+    "outfit": "#3a4fae",
+    "hose_schuhe": "#3a4fae",
+    "haare": "#b9c2d6"
+   }
+  },
+  {
+   "name": "Sommerwelle",
+   "wahl": {
+    "gesicht": "gebraeunt",
+    "augen": "wach",
+    "outfit": "hemd",
+    "hose_schuhe": "shorts",
+    "haare": "strubbel",
+    "extras": "kette",
+    "special": "sonne"
+   },
+   "farben": {
+    "augen": "#2fae9c",
+    "outfit": "#22a7b8",
+    "hose_schuhe": "#f08a4a",
+    "haare": "#e2b860",
+    "extras": "#22a7b8"
+   }
+  },
+  {
+   "name": "Nachtläufer",
+   "wahl": {
+    "gesicht": "porzellan",
+    "augen": "fokus",
+    "outfit": "techwear",
+    "hose_schuhe": "cargo",
+    "haare": "zweifarbig",
+    "extras": "maske",
+    "special": "keine"
+   },
+   "farben": {
+    "augen": "#28c8e8",
+    "outfit": "#28b8e0",
+    "hose_schuhe": "#28b8e0",
+    "haare": "#28b8e0",
+    "extras": "#28b8e0"
+   }
+  },
+  {
+   "name": "Dornenkrone",
+   "wahl": {
+    "gesicht": "porzellan",
+    "augen": "klar",
+    "outfit": "dornen",
+    "hose_schuhe": "stiefel",
+    "haare": "lang",
+    "extras": "krone",
+    "special": "keine"
+   },
+   "farben": {
+    "augen": "#e02a48",
+    "outfit": "#b81c38",
+    "hose_schuhe": "#b81c38",
+    "haare": "#242428",
+    "extras": "#e02a48"
+   }
+  },
+  {
+   "name": "Livestream",
+   "wahl": {
+    "gesicht": "hell",
+    "augen": "zwei",
+    "outfit": "streamer",
+    "hose_schuhe": "jogger",
+    "haare": "stufen",
+    "extras": "kopfhoerer",
+    "special": "keine"
+   },
+   "farben": {
+    "augen": "#e85aa8",
+    "outfit": "#e85aa8",
+    "hose_schuhe": "#e85aa8",
+    "haare": "#f09ac8",
+    "extras": "#e85aa8"
+   }
+  },
+  {
+   "name": "Blütenklinge",
+   "wahl": {
+    "gesicht": "hell",
+    "augen": "wach",
+    "outfit": "haori",
+    "hose_schuhe": "stiefel",
+    "haare": "zopf",
+    "extras": "keine",
+    "special": "blumen"
+   },
+   "farben": {
+    "augen": "#4a9a5a",
+    "outfit": "#d8688c",
+    "hose_schuhe": "#8a3a5c",
+    "haare": "#4a3028"
+   }
+  },
+  {
+   "name": "Kristallritter",
+   "wahl": {
+    "gesicht": "warm",
+    "augen": "leuchten",
+    "outfit": "ruestung",
+    "hose_schuhe": "kristall",
+    "haare": "vorhang",
+    "extras": "kranz",
+    "special": "keine"
+   },
+   "farben": {
+    "augen": "#58c8ff",
+    "outfit": "#3f9fe8",
+    "hose_schuhe": "#3f9fe8",
+    "haare": "#e8eef6",
+    "extras": "#58c8ff"
+   }
+  },
+  {
+   "name": "Pausenhof",
+   "wahl": {
+    "gesicht": "dunkel",
+    "augen": "wach",
+    "outfit": "college",
+    "hose_schuhe": "jeans",
+    "haare": "fade",
+    "extras": "kette",
+    "special": "keine"
+   },
+   "farben": {
+    "augen": "#8a5a2a",
+    "outfit": "#2f8f5c",
+    "hose_schuhe": "#4a74b8",
+    "haare": "#2c2420",
+    "extras": "#e0a930"
+   }
+  }
+ ]
+}
