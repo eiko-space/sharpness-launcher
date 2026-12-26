@@ -375,7 +375,10 @@ func (a *App) zustand() map[string]any {
 			o[k] = strings.Trim(v, `"`)
 		}
 	}
+	_, modi := modusListe()
+	_, gemerkt := p.modusMerk()
 	return map[string]any{
+		"modi": modi, "modus": p.modusJetzt(), "modusGemerkt": gemerkt,
 		"app": appVersion, "mc": mcVersion, "einstellungen": e, "ramGesamt": ramGesamt(), "zeit": p.spielzeit(time.Now()), "welten": p.welten(), "server": p.server(), "loadouts": p.loadouts(), "shader": p.shader(), "konto": a.konto(), "laeuft": a.spiel.Load(), "papierkorb": p.papierkorbGroesse(),
 		"launcher": mcLauncherPfad() != "", "angemeldet": len(p.profilDateien()) > 0,
 		"mods": p.modListe(), "packs": p.packListe(), "tweaks": o, "set": p.setLesen(), "themen": themen(), "teile": teileListe(), "mischungen": p.mischungen(), "skins": p.skinListe(), "farbpack": farbPack, "tasten": p.tastenLesen(),
@@ -559,6 +562,8 @@ func (a *App) tu(r *http.Request, was string, q Anfrage) (any, error) {
 		return nil, p.packReihe(q.Liste)
 	case "pack-weg":
 		return nil, p.packWeg(q.Datei)
+	case "modus":
+		return nil, p.modusSetzen(q.Name)
 	case "tweaks":
 		return nil, p.tweaksSetzen(q.Werte)
 	case "set":

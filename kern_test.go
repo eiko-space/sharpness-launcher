@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -196,6 +197,35 @@ func TestTweaks(t *testing.T) {
 	n, err := p.uebernehmen(map[string]bool{"optionen": true})
 	ok(t, err)
 	will(t, n == 1 && p.optLesen()["key_key.jump"] == "key.mouse.5" && p.optLesen()["resourcePacks"] == `["vanilla"]`, fmt.Sprint(p.optLesen()))
+}
+
+func TestModi(t *testing.T) {
+	p := neu(t)
+	os.MkdirAll(p.Spiel, 0o755)
+	os.WriteFile(p.optionen(), []byte("version:5141\nrenderDistance:14\nfov:0.25\nrenderClouds:\"fast\"\n"), 0o644)
+	ok(t, p.setSetzen(map[string]any{"feuer": .7, "fkfarbe": 5.0, "fluegelform": "daemon"}))
+	will(t, p.modusJetzt() == "eigen" && p.modusSetzen("eigen") == nil && p.modusSetzen("gibtsnicht") != nil, "Anfang")
+	_, l := modusListe()
+	will(t, len(l) == 6, "Liste")
+	for _, m := range append(l, l[0]) {
+		ok(t, p.modusSetzen(m.ID))
+		will(t, p.modusJetzt() == m.ID, m.ID+" ist nicht "+p.modusJetzt())
+		for k, v := range m.Opt {
+			will(t, strings.Trim(p.optLesen()[k], `"`) == v, m.ID+" "+k)
+		}
+	}
+	ok(t, p.modusSetzen("ueberleben"))
+	will(t, p.optLesen()["renderDistance"] == "14" && p.optLesen()["renderClouds"] == `"fast"` && p.setLesen()["fluegelform"] == "daemon", "eigene Optionen kommen zurück")
+	ok(t, p.modusSetzen("eigen"))
+	will(t, p.modusJetzt() == "eigen" && p.setLesen()["feuer"] == .7 && p.setLesen()["fkfarbe"] == 5.0 && p.optLesen()["fov"] == "0.25", "eigener Stand")
+	z, err := zip.OpenReader("daten/Sharpness-Mod.jar")
+	ok(t, err)
+	defer z.Close()
+	f, err := z.Open("assets/sharpness/modi.json")
+	ok(t, err)
+	a, _ := io.ReadAll(f)
+	b, _ := ui.ReadFile("ui/modi.json")
+	will(t, bytes.Equal(a, b), "Mod und Launcher haben verschiedene Modi")
 }
 
 func TestZugang(t *testing.T) {

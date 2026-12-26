@@ -7,7 +7,7 @@
 @property --s{syntax:'<length>';inherits:true;initial-value:9px}
 *{box-sizing:border-box;margin:0;--s:9px}
 /* der Schliff: oben links und unten rechts ist die Ecke weg */
-.fenster,.konto,.knopf,.gross-knopf,.look button,.schnell>*,.slots::before,.slot::before,.liste li,.karte,.thema,.buendel article,.chips button,.farben button,.felder button,.fluegel button,.voreinstellungen button,.menue nav button,.schau .item span,.wahlen button,.taste,#arbeit,#meldungen div,dialog,.gesten,input[type=text],input[type=search],input[type=color],select,.schalter{clip-path:polygon(var(--s) 0,100% 0,100% calc(100% - var(--s)),calc(100% - var(--s)) 100%,0 100%,0 var(--s))}
+.fenster,.konto,.knopf,.gross-knopf,.look button,.schnell>*,.slots::before,.slot::before,.liste li,.karte,.thema,.buendel article,.chips button,.farben button,.felder button,.fluegel button,.voreinstellungen button,.modi button,.menue nav button,.schau .item span,.wahlen button,.taste,#arbeit,#meldungen div,dialog,.gesten,input[type=text],input[type=search],input[type=color],select,.schalter{clip-path:polygon(var(--s) 0,100% 0,100% calc(100% - var(--s)),calc(100% - var(--s)) 100%,0 100%,0 var(--s))}
 [hidden]{display:none!important}
 html,body{height:100%;overflow:hidden}
 body{background:var(--tief);color:var(--weiss);font:400 15px/1.5 Text,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;transition:background .6s}
@@ -150,6 +150,8 @@ ul.liste{list-style:none;padding:0;display:grid;gap:6px}
 .fluegel b{font:400 24px/1.1 Kopf,Text,sans-serif}.fluegel small{color:color-mix(in srgb,var(--f) 35%,#fff)}
 
 /* Einstellungen */
+.modi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}.modi button{--s:12px;position:relative;display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-content:start;padding:16px 18px;text-align:left;background:var(--platte);transition:background .15s}.modi button:hover:enabled{background:color-mix(in srgb,var(--hell) 80%,var(--flaeche))}.modi button[aria-pressed=true]{background:color-mix(in srgb,var(--hell) 90%,var(--flaeche));box-shadow:inset 4px 0 0 var(--spitze)}.modi button:disabled{opacity:.5}.modi i{grid-row:1/4;width:48px;height:48px;background:url(symbole/modi.png) 0 0/700% 100%;image-rendering:pixelated}.modi b{font:400 23px/1.15 Kopf,Text,sans-serif}.modi span{margin:3px 0 6px}.modi small{opacity:.75}
+@media(max-width:900px){.modi{grid-template-columns:1fr}}
 .voreinstellungen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}.voreinstellungen button{--s:12px;padding:14px 18px;text-align:left;background:var(--platte);transition:background .15s}.voreinstellungen button:hover{background:color-mix(in srgb,var(--hell) 80%,var(--flaeche))}.voreinstellungen b{font:400 23px/1.15 Kopf,Text,sans-serif;display:block}
 .tasten{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 26px}.taste{--s:6px;font-weight:600;font-size:14px;line-height:1.2;min-width:96px;padding:8px 12px;background:color-mix(in srgb,var(--hell) 55%,var(--flaeche))}.taste:hover{filter:brightness(1.25)}.taste.hoert{background:var(--weiss);color:var(--tief)}
 
