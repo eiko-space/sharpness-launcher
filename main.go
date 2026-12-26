@@ -288,7 +288,7 @@ func (p Pfade) bilder() []Bild {
 func (p Pfade) setLesen() map[string]any {
 	m := map[string]any{"fluegel": true, "ketten": true, "cape": true, "totem": true, "schild": true, "elytra": true, "leuchten": true, "funken": true, "augen": true, "pop": .45, "feuer": .4, "groesse": 1.0, "schwung": 1.0, "bewegung": 1.0, "eigenescape": true, "menue": true, "freunde": true, "anfps": true, "ancps": true, "anping": false, "anort": false, "antasten": false, "anruestung": true, "anvorrat": true, "aneffekte": true, "ancombo": true, "anuhr": false, "anreichweite": false, "antempo": false, "ankompass": false, "anserver": false, "hudstil": 0.0, "hudfarbe": 0.0,
 		"fk": false, "fkrand": true, "fkform": 0.0, "fkfarbe": 1.0, "fklaenge": 5.0, "fkluecke": 3.0, "fkdicke": 2.0, "hand": 1.0, "handtief": 0.0, "rahmen": false, "rahmenfarbe": 2.0, "rahmendick": 2.0, "treffer": 0.0, "trefferstark": .4, "hell": false, "regen": true, "tafel": true, "boss": true, "tafelgroesse": 1.0,
-		"hintergrund": true, "zoom": 4.0, "anorte": "", "fluegelfarbe": "", "fluegelform": "kristall"}
+		"hintergrund": true, "zauber": true, "zoom": 4.0, "anorte": "", "fluegelfarbe": "", "fluegelform": "kristall"}
 	var d map[string]any
 	b, _ := os.ReadFile(p.set())
 	_ = json.Unmarshal(b, &d)
