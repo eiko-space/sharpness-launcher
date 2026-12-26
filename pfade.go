@@ -16,7 +16,7 @@ const (
 )
 
 // appVersion steht nur hier. packen.sh liest sie für den Installer aus.
-const appVersion = "5.4.0"
+const appVersion = "5.4.1"
 
 // eigeneApp ist die Client-ID der eigenen Microsoft-App. packen.sh setzt sie beim Bauen, sobald es sie gibt.
 var eigeneApp = ""

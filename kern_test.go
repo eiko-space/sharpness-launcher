@@ -185,6 +185,8 @@ func TestTweaks(t *testing.T) {
 		will(t, p.tweaksSetzen(map[string]string{k: v}) != nil, "erlaubt: "+k)
 	}
 	ok(t, p.setSetzen(map[string]any{"fluegel": false, "pop": 9.0}))
+	ok(t, p.setSetzen(map[string]any{"feuer": 0.0}))
+	will(t, p.setLesen()["feuer"] == .1, "Low Fire hat eine Grenze")
 	will(t, p.setLesen()["fluegel"] == false && p.setLesen()["pop"] == 1.2 && p.setSetzen(map[string]any{"fluegel": "x"}) != nil, "Set")
 	os.WriteFile(filepath.Join(p.Minecraft, "options.txt"), []byte("version:5141\nresourcePacks:[\"file/alt.zip\"]\nkey_key.jump:key.mouse.5\n"), 0o644)
 	n, err := p.uebernehmen(map[string]bool{"optionen": true})
