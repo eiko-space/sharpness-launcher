@@ -239,7 +239,11 @@
    "assets/minecraft/textures/block/yellow_stained_glass.png",
    "assets/minecraft/textures/block/yellow_stained_glass_pane_top.png",
    "assets/minecraft/textures/colormap/",
-   "assets/purplegalaxy/textures/block/"
+   "assets/purplegalaxy/textures/block/",
+   "assets/minecraft/textures/block/short_grass.png",
+   "assets/minecraft/textures/block/fern.png",
+   "assets/minecraft/textures/block/tall_grass_",
+   "assets/minecraft/textures/block/large_fern_"
   ]
  },
  "tnt": {
