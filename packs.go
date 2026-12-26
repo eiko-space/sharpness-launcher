@@ -81,6 +81,9 @@ var tweaks = map[string]grenze{
 	"sprintWindow": {"int", 0, 10}, "menuBackgroundBlurriness": {"int", 0, 10}, "chatVisibility": {"int", 0, 2}, "weatherRadius": {"int", 3, 10}, "cloudRange": {"int", 2, 128}, "maxAnisotropyBit": {"int", 1, 3},
 	"soundCategory_master": {"zahl", 0, 1}, "soundCategory_music": {"zahl", 0, 1}, "soundCategory_record": {"zahl", 0, 1}, "soundCategory_weather": {"zahl", 0, 1}, "soundCategory_block": {"zahl", 0, 1},
 	"soundCategory_hostile": {"zahl", 0, 1}, "soundCategory_neutral": {"zahl", 0, 1}, "soundCategory_player": {"zahl", 0, 1}, "soundCategory_ambient": {"zahl", 0, 1}, "soundCategory_voice": {"zahl", 0, 1}, "soundCategory_ui": {"zahl", 0, 1},
+	"improvedTransparency": {"bool", 0, 0}, "exclusiveFullscreen": {"bool", 0, 0}, "showAutosaveIndicator": {"bool", 0, 0}, "discrete_mouse_scroll": {"bool", 0, 0}, "rotateWithMinecart": {"bool", 0, 0}, "hideMatchedNames": {"bool", 0, 0}, "saveChatDrafts": {"bool", 0, 0}, "skipMultiplayerWarning": {"bool", 0, 0},
+	"modelPart_cape": {"bool", 0, 0}, "modelPart_hat": {"bool", 0, 0}, "modelPart_jacket": {"bool", 0, 0}, "modelPart_left_sleeve": {"bool", 0, 0}, "modelPart_right_sleeve": {"bool", 0, 0}, "modelPart_left_pants_leg": {"bool", 0, 0}, "modelPart_right_pants_leg": {"bool", 0, 0},
+	"prioritizeChunkUpdates": {"int", 0, 2}, "chatDelay": {"zahl", 0, 6}, "notificationDisplayTime": {"zahl", .5, 10}, "inactivityFpsLimit": {"sparen", 0, 0},
 	"mainHand": {"hand", 0, 0},
 }
 
@@ -130,6 +133,10 @@ func tweakPruefen(k, v string) (string, error) {
 	case "wolken":
 		v = strings.Trim(v, `"`)
 		if v == "true" || v == "false" || v == "fast" {
+			return `"` + v + `"`, nil
+		}
+	case "sparen":
+		if v = strings.Trim(v, `"`); v == "afk" || v == "minimized" {
 			return `"` + v + `"`, nil
 		}
 	case "hand":

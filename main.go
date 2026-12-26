@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"math"
 	"net"
 	"net/http"
 	"net/url"
@@ -285,7 +286,9 @@ func (p Pfade) bilder() []Bild {
 }
 
 func (p Pfade) setLesen() map[string]any {
-	m := map[string]any{"fluegel": true, "ketten": true, "cape": true, "totem": true, "schild": true, "elytra": true, "leuchten": true, "funken": true, "augen": true, "pop": .45, "feuer": .4, "groesse": 1.0, "schwung": 1.0, "bewegung": 1.0, "eigenescape": true, "menue": true, "freunde": true, "anfps": true, "ancps": true, "anping": false, "anort": false, "antasten": false, "anruestung": true, "anvorrat": true, "aneffekte": true, "ancombo": true, "anuhr": false, "hintergrund": true, "zoom": 4.0, "anorte": "", "fluegelfarbe": "", "fluegelform": "kristall"}
+	m := map[string]any{"fluegel": true, "ketten": true, "cape": true, "totem": true, "schild": true, "elytra": true, "leuchten": true, "funken": true, "augen": true, "pop": .45, "feuer": .4, "groesse": 1.0, "schwung": 1.0, "bewegung": 1.0, "eigenescape": true, "menue": true, "freunde": true, "anfps": true, "ancps": true, "anping": false, "anort": false, "antasten": false, "anruestung": true, "anvorrat": true, "aneffekte": true, "ancombo": true, "anuhr": false, "anreichweite": false, "antempo": false, "ankompass": false, "anserver": false, "hudstil": 0.0, "hudfarbe": 0.0,
+		"fk": false, "fkrand": true, "fkform": 0.0, "fkfarbe": 1.0, "fklaenge": 5.0, "fkluecke": 3.0, "fkdicke": 2.0, "hand": 1.0, "handtief": 0.0, "rahmen": false, "rahmenfarbe": 2.0, "rahmendick": 2.0, "treffer": 0.0, "trefferstark": .4, "hell": false, "regen": true, "tafel": true, "boss": true, "tafelgroesse": 1.0,
+		"hintergrund": true, "zoom": 4.0, "anorte": "", "fluegelfarbe": "", "fluegelform": "kristall"}
 	var d map[string]any
 	b, _ := os.ReadFile(p.set())
 	_ = json.Unmarshal(b, &d)
@@ -307,7 +310,8 @@ func (p Pfade) setFrei(k string, v any) error {
 
 func (p Pfade) setSetzen(neu map[string]any) error {
 	m := p.setLesen()
-	g := map[string][2]float64{"pop": {.1, 1.2}, "feuer": {.1, 1}, "groesse": {.5, 1.4}, "schwung": {0, 2}, "bewegung": {0, 2}, "zoom": {2, 10}}
+	g := map[string][2]float64{"pop": {.1, 1.2}, "feuer": {.1, 1}, "groesse": {.5, 1.4}, "schwung": {0, 2}, "bewegung": {0, 2}, "zoom": {2, 10}, "hand": {.4, 1.2}, "handtief": {0, 1}, "rahmendick": {1, 6}, "trefferstark": {.1, .9}, "tafelgroesse": {.5, 1}}
+	ganz := map[string][2]float64{"hudstil": {0, 2}, "hudfarbe": {0, 10}, "fkform": {0, 4}, "fkfarbe": {1, 10}, "fklaenge": {1, 12}, "fkluecke": {0, 10}, "fkdicke": {1, 4}, "rahmenfarbe": {1, 10}, "treffer": {0, 10}} // im Spiel ganze Zahlen
 	for k, v := range neu {
 		alt, ok := m[k]
 		if !ok || fmt.Sprintf("%T", alt) != fmt.Sprintf("%T", v) {
@@ -317,7 +321,11 @@ func (p Pfade) setSetzen(neu map[string]any) error {
 			return errors.New("Dieses Flügel-Design gibt es nicht.")
 		}
 		if f, ist := v.(float64); ist {
-			v = max(g[k][0], min(g[k][1], f))
+			if z, da := ganz[k]; da {
+				v = max(z[0], min(z[1], math.Round(f)))
+			} else {
+				v = max(g[k][0], min(g[k][1], f))
+			}
 		}
 		m[k] = v
 	}

@@ -6,14 +6,13 @@ const MUSTER = { // kleine Pixelbilder, 1 und 2 sind Farben
   bluete: ['110|121|011', '12|21'], herz: ['1010|1111|0110', '01010|12111|01110|00100'], fledermaus: ['1000001|1101011|0111110|0010100', '0100010|1111111|1011101|0001000']
 }, FALL = { schnee: [.0, .35], bluete: [.25, .4], fledermaus: [.7, 0], herz: [0, -.25], blasen: [0, -.3], glut: [.1, -.5], funken: [0, -.12], sterne: [0, 0] };
 function neuesTeil(ueberall) { const m = MUSTER[art], i = Math.floor(Math.random() ** 1.7 * m.length), [, vy] = FALL[art]; return { b: m[i].split('|'), x: Math.random() * c.width, y: ueberall ? Math.random() * c.height : vy > 0 ? -5 : vy < 0 ? c.height + 5 : Math.random() * c.height, t: Math.random() * 9, v: .5 + Math.random(), a: .35 + Math.random() * .55 }; }
-// Das Bild vom Thema. Es folgt der Maus ein kleines Stück und schwebt ganz ruhig.
-let ladung = 0, winkel = 0, zx = 0, zy = 0, mx = 0, my = 0; addEventListener('pointermove', e => { zx = e.clientX / innerWidth - .5; zy = e.clientY / innerHeight - .5; });
+// Das Bild vom Thema. Es steht still, nur die Partikel davor bewegen sich.
+let ladung = 0;
 function bilderLaden(id) {
-  const nr = ++ladung, i = new Image(); i.alt = ''; i.onload = () => { if (nr !== ladung) return; const w = $('#welt'), alt = [...w.children]; w.append(i); ruecken(); setTimeout(() => alt.forEach(x => x.remove()), 650); }; i.src = `/themen/${id}/hintergrund.jpg`;
+  const nr = ++ladung, i = new Image(); i.alt = ''; i.onload = () => { if (nr !== ladung) return; const w = $('#welt'), alt = [...w.children]; w.append(i); setTimeout(() => alt.forEach(x => x.remove()), 650); }; i.src = `/themen/${id}/hintergrund.jpg`;
 }
-function ruecken() { const i = $('#welt').lastElementChild; if (i) i.style.transform = `scale(1.07) translate(${(-mx * 3.2 + Math.sin(winkel * .7) * .8).toFixed(3)}%,${(-my * 3 + Math.sin(winkel) * .7).toFixed(3)}%)`; }
 function mal(t) {
-  if (!laeuft) return; requestAnimationFrame(mal); if (t - zuletzt < 32) return; const d = Math.min(3, (t - zuletzt) / 33); zuletzt = t; g.clearRect(0, 0, c.width, c.height); winkel += .006 * d; mx += (zx - mx) * .1 * d; my += (zy - my) * .1 * d; ruecken(); const [vx, vy] = FALL[art];
+  if (!laeuft) return; requestAnimationFrame(mal); if (t - zuletzt < 32) return; const d = Math.min(3, (t - zuletzt) / 33); zuletzt = t; g.clearRect(0, 0, c.width, c.height); const [vx, vy] = FALL[art];
   teile.forEach((p, i) => { p.t += .03 * d; p.x += (vx * p.v + Math.sin(p.t + i) * .18) * d; p.y += (vy * p.v + (art === 'fledermaus' ? Math.sin(p.t * 3) * .35 : 0)) * d;
     if (p.y > c.height + 6 || p.y < -8) teile[i] = p = neuesTeil(false); if (p.x > c.width + 8) p.x = -8; if (p.x < -9) p.x = c.width + 7;
     const flug = art === 'fledermaus' ? MUSTER.fledermaus[Math.floor(p.t * 8) % 2].split('|') : p.b; g.globalAlpha = p.a * (art === 'sterne' || art === 'funken' ? .4 + .6 * Math.abs(Math.sin(p.t * 1.4 + i)) : 1);
